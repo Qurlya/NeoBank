@@ -1,1 +1,1 @@
-# NeoBank
+# React + TypeScript + Vite
