@@ -1,0 +1,19 @@
+@use '@/app/styles/variables' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  background-color: $color-btn-primary-bg;
+  color: $color-btn-primary-text;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-btn-primary-hover;
+  }
+}
