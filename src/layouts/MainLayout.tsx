@@ -1,5 +1,5 @@
 import {Outlet} from "react-router-dom";
-import {Header} from "@/layouts/header/Header.tsx";
+import {Header} from "@/layouts/Header/Header.tsx";
 
 
 export default function MainLayout() {

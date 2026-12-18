@@ -1,0 +1,61 @@
+@use '@/app/styles/variables' as *;
+
+.hero {
+  padding: 60px 0 80px;
+
+  @media (max-width: $bp-tablet) {
+    padding: 40px 0 60px;
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    @media (max-width: $bp-tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__content {
+    max-width: 600px;
+  }
+
+  &__title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $color-text;
+    margin-bottom: 36px;
+
+    @media (max-width: $bp-tablet) {
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: $bp-mobile) {
+      font-size: 28px;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 520px;
+
+    @media (max-width: $bp-mobile) {
+      gap: 12px;
+    }
+  }
+
+  &__card {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+}
