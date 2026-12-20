@@ -1,0 +1,133 @@
+@use '@/app/styles/variables' as *;
+
+.support {
+  padding: 64px 0 96px;
+
+  @media (max-width: $bp-tablet) {
+    padding: 48px 0 72px;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__label {
+    font-size: 24px;
+    font-weight: 700;
+    color: $color-accent-orange;
+    margin-bottom: 20px;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $color-text;
+    margin-bottom: 40px;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+  }
+
+  &__title-accent {
+    display: block;
+    font-weight: 500;
+    margin-top: 12px;
+  }
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    max-width: 688px;
+    padding: 22px 32px;
+    background-color: $color-white;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px $color-support-shadow;
+
+    @media (max-width: $bp-mobile) {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px;
+      border-radius: 16px;
+    }
+  }
+
+  &__input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 1 220px;
+    min-width: 0;
+
+    @media (max-width: $bp-mobile) {
+      flex: none;
+    }
+  }
+
+  &__mail-icon {
+    width: 28px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  &__input {
+    min-width: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    color: $color-text;
+    background: $color-transparent;
+
+    &::placeholder {
+      color: $color-input-muted;
+    }
+
+    @media (max-width: $bp-mobile) {
+      font-size: 16px;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 24px;
+    border-radius: 20px;
+    background-color: $color-subscribe;
+    color: $color-white;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-subscribe-hover;
+    }
+
+    @media (max-width: $bp-mobile) {
+      width: 100%;
+    }
+  }
+
+  &__send-icon {
+    width: auto;
+    height: 32px;
+    flex-shrink: 0;
+  }
+}
