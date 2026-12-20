@@ -1,0 +1,110 @@
+@use '@/app/styles/variables' as *;
+
+.footer {
+  background-color: $color-footer-bg;
+  padding: 64px 0;
+
+  @media (max-width: $bp-tablet) {
+    padding: 48px 0;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    @media (max-width: $bp-mobile) {
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+  }
+
+  &__logo-link {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  &__logo {
+    width: auto;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  &__contacts {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+
+    @media (max-width: $bp-mobile) {
+      align-items: flex-start;
+    }
+  }
+
+  &__phone {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $color-text;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 24px;
+    }
+  }
+
+  &__email {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $color-footer-muted;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__list {
+    margin-bottom: 28px;
+    font-weight: 500;
+    line-height: 1.4;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 32px;
+    row-gap: 12px;
+
+    @media (max-width: $bp-mobile) {
+      column-gap: 20px;
+      row-gap: 10px;
+    }
+  }
+
+  &__divider {
+    width: 100%;
+    height: 1px;
+    border: none;
+    background-color: $color-footer-divider;
+    margin-bottom: 32px;
+  }
+
+  &__cookies {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: $color-footer-muted;
+    max-width: 1120px;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 14px;
+    }
+  }
+}
