@@ -1,10 +1,10 @@
-import type { SubmitEvent } from 'react';
-import mailIcon from '@/shared/assets/icons/email-1.svg';
-import sendIcon from '@/shared/assets/icons/send-1.svg';
-import './SupportSection.scss';
+import type { SubmitEvent } from "react";
+import mailIcon from "@/shared/assets/icons/email-1.svg";
+import sendIcon from "@/shared/assets/icons/send-1.svg";
+import "./SupportSection.scss";
 
 export const SupportSection = () => {
-    const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = ( event: SubmitEvent<HTMLFormElement> ) => {
         event.preventDefault();
     };
 
@@ -17,10 +17,10 @@ export const SupportSection = () => {
                     <span className="support__title-accent">Bank News</span>
                 </h2>
 
-                <form className="support__form" onSubmit={handleSubmit}>
+                <form className="support__form" onSubmit={ handleSubmit }>
                     <div className="support__input-wrapper">
                         <img
-                            src={mailIcon}
+                            src={ mailIcon }
                             alt=""
                             aria-hidden="true"
                             className="support__mail-icon"
@@ -37,7 +37,7 @@ export const SupportSection = () => {
 
                     <button type="submit" className="support__button">
                         <img
-                            src={sendIcon}
+                            src={ sendIcon }
                             alt=""
                             aria-hidden="true"
                             className="support__send-icon"

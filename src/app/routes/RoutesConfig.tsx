@@ -16,4 +16,4 @@ const routesConfig = [
     },
 ];
 
-export const router = createHashRouter(routesConfig);
+export const router = createHashRouter( routesConfig );

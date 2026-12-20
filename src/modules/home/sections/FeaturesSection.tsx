@@ -1,12 +1,12 @@
-import illustration from '@/shared/assets/images/feature-illustration.png';
-import checkIcon from '@/shared/assets/icons/check-circle.svg';
-import './FeaturesSection.scss';
+import illustration from "@/shared/assets/images/feature-illustration.png";
+import checkIcon from "@/shared/assets/icons/check-circle.svg";
+import "./FeaturesSection.scss";
 
 const FEATURES_LIST = [
-    'Powerfull online protection.',
-    'Cashback without borders.',
-    'Personal design',
-    'Work anywhere in the world',
+    "Powerfull online protection.",
+    "Cashback without borders.",
+    "Personal design",
+    "Work anywhere in the world",
 ];
 
 export const FeaturesSection = () => {
@@ -15,7 +15,7 @@ export const FeaturesSection = () => {
             <div className="container features__container">
                 <div className="features__media">
                     <img
-                        src={illustration}
+                        src={ illustration }
                         alt="User exploring NeoBank features on a laptop"
                         className="features__image"
                     />
@@ -30,17 +30,17 @@ export const FeaturesSection = () => {
                     </p>
 
                     <ul className="features__list">
-                        {FEATURES_LIST.map((item) => (
-                            <li key={item} className="features__item">
+                        { FEATURES_LIST.map(( item ) => (
+                            <li key={ item } className="features__item">
                                 <img
-                                    src={checkIcon}
+                                    src={ checkIcon }
                                     alt=""
                                     aria-hidden="true"
                                     className="features__icon"
                                 />
-                                <span>{item}</span>
+                                <span>{ item }</span>
                             </li>
-                        ))}
+                        )) }
                     </ul>
                 </div>
             </div>

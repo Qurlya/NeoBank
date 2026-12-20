@@ -1,5 +1,5 @@
-import worldMap from '@/shared/assets/images/huge-global.svg';
-import './MapSection.scss';
+import worldMap from "@/shared/assets/images/huge-global.svg";
+import "./MapSection.scss";
 
 
 export const MapSection = () => {
@@ -17,7 +17,7 @@ export const MapSection = () => {
 
                 <div className="map-section__media">
                     <img
-                        src={worldMap}
+                        src={ worldMap }
                         alt="World map showing NeoBank service availability"
                         className="map-section__image"
                     />

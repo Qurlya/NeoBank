@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import axios from 'axios';
-import './CurrencySection.scss';
+import { useEffect, useState } from "react";
+import axios from "axios";
+import "./CurrencySection.scss";
 
-const API_URL = 'https://www.cbr-xml-daily.ru/daily_json.js';
-const CURRENCIES = ['USD', 'EUR', 'CAD', 'CNY', 'CHF', 'SGD'];
+const API_URL = "https://www.cbr-xml-daily.ru/daily_json.js";
+const CURRENCIES = [ "USD", "EUR", "CAD", "CNY", "CHF", "SGD" ];
 const UPDATE_INTERVAL_MS = 15 * 60 * 1000;
 
 interface CurrencyRate {
@@ -16,50 +16,49 @@ interface CbrResponse {
 }
 
 const getFormattedMoscowDate = () =>
-    new Date().toLocaleDateString('ru-RU', {
-        timeZone: 'Europe/Moscow',
+    new Date().toLocaleDateString("ru-RU", {
+        timeZone: "Europe/Moscow",
     });
 
 export const CurrencySection = () => {
-    const [rates, setRates] = useState<CurrencyRate[]>(() =>
-        CURRENCIES.map((code) => ({ code, rate: null }))
-    );
-    const [updatedAt, setUpdatedAt] = useState<string>(getFormattedMoscowDate);
+    const [ rates, setRates ] = useState<CurrencyRate[]>(() =>
+        CURRENCIES.map( ( code ) => ({ code, rate: null }) ));
+    const [ updatedAt, setUpdatedAt ] = useState<string>( getFormattedMoscowDate );
 
     useEffect(() => {
         let isMounted = true;
 
         const fetchExchangeRates = async () => {
             try {
-                const { data } = await axios.get<CbrResponse>(API_URL);
+                const { data } = await axios.get<CbrResponse>( API_URL );
                 const valutes = data.Valute;
 
-                if (!isMounted) return;
+                if ( !isMounted ) return;
 
                 setRates(
-                    CURRENCIES.map((code) => {
+                    CURRENCIES.map(( code ) => {
                         const item = valutes[code];
                         return {
                             code,
                             rate: item ? item.Value / item.Nominal : null,
                         };
-                    })
+                    }),
                 );
-                setUpdatedAt(getFormattedMoscowDate());
+                setUpdatedAt( getFormattedMoscowDate() );
             } catch (error) {
-                console.error('Ошибка загрузки курсов:', error);
-                if (isMounted) {
-                    setRates(CURRENCIES.map((code) => ({ code, rate: null })));
+                console.error( "Ошибка загрузки курсов:", error );
+                if ( isMounted ) {
+                    setRates( CURRENCIES.map( ( code ) => ({ code, rate: null }) ) );
                 }
             }
         };
 
         fetchExchangeRates();
-        const intervalId = setInterval(fetchExchangeRates, UPDATE_INTERVAL_MS);
+        const intervalId = setInterval( fetchExchangeRates, UPDATE_INTERVAL_MS );
 
         return () => {
             isMounted = false;
-            clearInterval(intervalId);
+            clearInterval( intervalId );
         };
     }, []);
 
@@ -72,7 +71,7 @@ export const CurrencySection = () => {
                             Exchange rate in internet bank
                         </h2>
                         <time className="currency__updated">
-                            Update every 15 minutes, MSC {updatedAt}
+                            Update every 15 minutes, MSC { updatedAt }
                         </time>
                     </div>
 
@@ -80,17 +79,16 @@ export const CurrencySection = () => {
                         <div className="currency__content">
                             <h3 className="currency__subtitle">Currency</h3>
                             <dl className="currency__list">
-                                {rates.map(({ code, rate }) => (
-                                    <div className="currency__item" key={code}>
-                                        <dt className="currency__code">{code}:</dt>
+                                { rates.map(( { code, rate } ) => (
+                                    <div className="currency__item" key={ code }>
+                                        <dt className="currency__code">{ code }:</dt>
                                         <dd className="currency__value">
-                                            {rate !== null ? rate.toFixed(2) : '—'}
+                                            { rate !== null ? rate.toFixed( 2 ) : "—" }
                                         </dd>
                                     </div>
-                                ))}
+                                )) }
                             </dl>
 
-                            {/* TODO: Replace with NavLink or modal when full rates page is added */}
                             <button type="button" className="currency__link">
                                 All courses
                             </button>

@@ -1,13 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import {RouterProvider} from "react-router-dom";
-import {router} from "@/app/routes/RoutesConfig.tsx";
-import '@/app/styles/main.scss';
+import { RouterProvider } from "react-router-dom";
+import { router } from "@/app/routes/RoutesConfig.tsx";
+import "@/app/styles/main.scss";
 
 
-const root = ReactDOM.createRoot(document.getElementById("root")!);
+const root = ReactDOM.createRoot( document.getElementById( "root" )! );
 root.render(
     <React.StrictMode>
-        <RouterProvider router={router}/>
+        <RouterProvider router={ router } />
     </React.StrictMode>,
 );
