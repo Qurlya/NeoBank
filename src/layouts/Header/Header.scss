@@ -1,0 +1,54 @@
+@use '@/app/styles/variables' as *;
+
+.header {
+  padding: 20px 0;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    @media (max-width: $bp-tablet) {
+      flex-wrap: wrap;
+      gap: 16px;
+
+      nav {
+        order: 1;
+        width: 100%;
+      }
+    }
+  }
+
+  &__logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: $color-logo;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    @media (max-width: $bp-tablet) {
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: $bp-mobile) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__link {
+    font-weight: 700;
+    font-size: 16px;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-link-active;
+    }
+  }
+}

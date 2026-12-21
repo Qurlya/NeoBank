@@ -1,0 +1,124 @@
+@use '@/app/styles/variables' as *;
+
+.currency {
+  padding: 40px 0 80px;
+
+  &__card {
+    width: 100%;
+    padding: 32px 40px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, $color-currency-gradient-start 0%, $color-currency-gradient-end 100%);
+    box-shadow: 0 6px 20px $color-currency-shadow;
+
+    @media (max-width: $bp-mobile) {
+      padding: 24px 20px;
+      border-radius: 20px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    @media (max-width: $bp-tablet) {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 500;
+    color: $color-text;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 22px;
+    }
+  }
+
+  &__updated {
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-text;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 13px;
+    }
+  }
+
+  &__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 500px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__subtitle {
+    font-size: 20px;
+    font-weight: 500;
+    color: $color-text;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 24px 36px;
+
+    @media (max-width: $bp-mobile) {
+      gap: 16px 20px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 20px;
+  }
+
+  &__code {
+    color: $color-currency-code;
+    font-weight: 700;
+  }
+
+  &__value {
+    color: $color-text;
+    font-weight: 700;
+  }
+
+  &__link {
+    width: fit-content;
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-white;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  &__icon {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    color: $color-text;
+
+    @media (max-width: $bp-tablet) {
+      display: none;
+    }
+  }
+}

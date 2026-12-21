@@ -1,13 +1,16 @@
-import {Outlet} from "react-router-dom";
-import "@/assets/scss/index.scss";
+import { Outlet } from "react-router-dom";
+import { Header } from "@/layouts/Header/Header.tsx";
+import { Footer } from "@/layouts/Footer/Footer.tsx";
 
 
 export default function MainLayout() {
     return (
-        <div>
-            <main>
-                <Outlet/>
+        <>
+            <Header />
+            <main className="main">
+                <Outlet />
             </main>
-        </div>
+            <Footer />
+        </>
     );
 }

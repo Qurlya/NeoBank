@@ -1,19 +1,19 @@
 import { createHashRouter } from "react-router-dom";
-import { ROUTES } from "./RoutesConst";
+import { ROUTES } from "./RoutesConst.ts";
 
-import MainLayout from "@/layouts/MainLayout";
+import MainLayout from "@/layouts/MainLayout.tsx";
 import HomePage from "@/pages/HomePage/HomePage.tsx";
 
-export const routesConfig = [
+const routesConfig = [
     {
         element: <MainLayout />,
         children: [
             {
-                path: ROUTES.MAIN,
+                path: ROUTES.HOME,
                 element: <HomePage />,
             },
         ],
     },
 ];
 
-export const router = createHashRouter(routesConfig);
+export const router = createHashRouter( routesConfig );
